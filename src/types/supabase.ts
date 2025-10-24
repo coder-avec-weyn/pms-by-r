@@ -184,12 +184,18 @@ export type Database = {
       }
       tasks: {
         Row: {
+          actual_hours: number | null
           assigned_to: string | null
+          attachments: Json | null
+          comments: string | null
           created_at: string | null
           created_by: string | null
           description: string | null
           due_date: string | null
+          estimated_hours: number | null
           id: string
+          parent_task_id: string | null
+          position: number | null
           priority: string | null
           project_id: string | null
           status: string | null
@@ -197,12 +203,18 @@ export type Database = {
           updated_at: string | null
         }
         Insert: {
+          actual_hours?: number | null
           assigned_to?: string | null
+          attachments?: Json | null
+          comments?: string | null
           created_at?: string | null
           created_by?: string | null
           description?: string | null
           due_date?: string | null
+          estimated_hours?: number | null
           id?: string
+          parent_task_id?: string | null
+          position?: number | null
           priority?: string | null
           project_id?: string | null
           status?: string | null
@@ -210,12 +222,18 @@ export type Database = {
           updated_at?: string | null
         }
         Update: {
+          actual_hours?: number | null
           assigned_to?: string | null
+          attachments?: Json | null
+          comments?: string | null
           created_at?: string | null
           created_by?: string | null
           description?: string | null
           due_date?: string | null
+          estimated_hours?: number | null
           id?: string
+          parent_task_id?: string | null
+          position?: number | null
           priority?: string | null
           project_id?: string | null
           status?: string | null
@@ -235,6 +253,13 @@ export type Database = {
             columns: ["created_by"]
             isOneToOne: false
             referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tasks_parent_task_id_fkey"
+            columns: ["parent_task_id"]
+            isOneToOne: false
+            referencedRelation: "tasks"
             referencedColumns: ["id"]
           },
           {
